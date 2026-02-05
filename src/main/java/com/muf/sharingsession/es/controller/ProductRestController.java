@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class ProductRestController {
 
   @GetMapping("/{id}")
-  public ResponseEntity<ApiSuccessResponse> getProductById(@PathVariable int id) {
+  public ResponseEntity<ApiSuccessResponse<ProductResponse>> getProductById(@PathVariable int id) {
     /*
      SERVICE CALL
     */
@@ -35,7 +35,7 @@ public class ProductRestController {
     }
 
     return new ResponseEntity<>(
-        new ApiSuccessResponse(
+        new ApiSuccessResponse<>(
             HttpStatus.OK.value(),
             HttpStatus.OK,
             Instant.now(),
@@ -50,7 +50,7 @@ public class ProductRestController {
   }
 
   @GetMapping("/error/{id}")
-  public ResponseEntity<ApiSuccessResponse> getProductErrorCustomById(@PathVariable int id) {
+  public ResponseEntity<ApiSuccessResponse<ProductResponse>> getProductErrorCustomById(@PathVariable int id) {
     /*
      SERVICE CALL
     */
@@ -61,7 +61,7 @@ public class ProductRestController {
     }
 
     return new ResponseEntity<>(
-        new ApiSuccessResponse(
+        new ApiSuccessResponse<>(
             HttpStatus.OK.value(),
             HttpStatus.OK,
             Instant.now(),

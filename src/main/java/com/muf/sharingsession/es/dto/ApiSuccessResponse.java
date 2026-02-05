@@ -8,11 +8,11 @@ import org.springframework.http.HttpStatus;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class ApiSuccessResponse extends BaseApiResponse {
-  public List<ProductResponse> data;
+public class ApiSuccessResponse<T> extends BaseApiResponse {
+  public List<T> data;
 
   public ApiSuccessResponse(
-    int status, HttpStatus message, Instant timestamp, List<ProductResponse> data) {
+    int status, HttpStatus message, Instant timestamp, List<T> data) {
     super(status, message, timestamp);
     this.data = data;
   }
